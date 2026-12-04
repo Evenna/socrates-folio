@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Dear Socrates — 苏格拉底请回答 · 作品集</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0B0A09; --ink:#EDE8DF; --mut:#9A9388; --dim:#6A645B;
+    --line:rgba(237,232,223,.16); --line2:rgba(237,232,223,.08);
+    --gold:#C9A227; --gold-l:#DDBB63; --gold-d:rgba(201,162,39,.45);
+  }
+  html,body{background:#151413;}
+  body{font-family:"Inter","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);
+       -webkit-font-smoothing:antialiased;font-weight:300;}
+  .page{width:297mm;height:210mm;background:var(--bg);position:relative;overflow:hidden;
+        margin:0 auto 6mm;page-break-after:always;break-after:page;}
+  .page:last-child{page-break-after:auto}
+  .pad{position:absolute;inset:12mm 15mm 9mm 15mm;display:flex;flex-direction:column;}
+  /* header */
+  .head{display:flex;align-items:flex-start;gap:3mm;margin-bottom:7mm}
+  .head .bar{width:.7mm;height:13mm;background:var(--gold);margin-top:.6mm}
+  .head h2{font-size:4.4mm;font-weight:500;letter-spacing:.05em;line-height:1.1}
+  .head .en{font-size:2.1mm;letter-spacing:.24em;color:var(--dim);margin-top:2.4mm;text-transform:uppercase}
+  .head .no{margin-left:auto;font-size:2.3mm;letter-spacing:.2em;color:var(--dim);padding-top:1mm;
+            font-variant-numeric:tabular-nums}
+  .foot{position:absolute;left:15mm;right:15mm;bottom:4.5mm;display:flex;justify-content:space-between;
+        font-size:2mm;letter-spacing:.16em;color:#57524A;text-transform:uppercase}
+  /* type */
+  .k{font-size:2.1mm;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  .t{font-size:3.4mm;font-weight:500;letter-spacing:.03em}
+  p{font-size:2.75mm;line-height:1.85;color:#C8C2B8;font-weight:300}
+  .sm{font-size:2.35mm;line-height:1.75;color:#958E83;font-weight:300}
+  .lead{font-size:3.25mm;line-height:1.95;color:#DCD6CB;font-weight:300;letter-spacing:.01em}
+  .lead em{font-style:normal;color:#fff;font-weight:500}
+  .gold{color:var(--gold)}
+  .serif{font-family:"EB Garamond","Noto Serif CJK SC",serif}
+  .hr{height:.25mm;background:var(--line);width:100%}
+  .num{font-variant-numeric:tabular-nums}
+  /* cover */
+  .cover-shot{position:absolute;top:0;right:0;width:55%;height:100%;overflow:hidden}
+  .cover-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+      filter:contrast(1.02) brightness(.92)}
+  .cover-shot:after{content:"";position:absolute;inset:0;
+      background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 18%,rgba(11,10,9,.82) 32%,
+                 rgba(11,10,9,.25) 55%,rgba(11,10,9,0) 72%);}
+  .cover-left{position:absolute;left:15mm;top:12mm;width:43%;height:186mm;z-index:2;
+      display:flex;flex-direction:column}
+  .eyebrow{display:flex;align-items:center;gap:3mm;font-size:2.05mm;letter-spacing:.32em;color:var(--dim)}
+  .eyebrow i{display:block;width:10mm;height:.25mm;background:var(--gold)}
+  .logo{font-family:"EB Garamond","Noto Serif CJK SC",serif;font-size:17.5mm;font-weight:400;
+        letter-spacing:.01em;line-height:1;margin-top:13mm}
+  .logo span{display:block;font-size:8.4mm;color:var(--gold);letter-spacing:.16em;margin-top:2mm;
+        font-family:"Noto Serif CJK SC",serif;font-weight:300}
+  .tagline{font-size:2.7mm;line-height:1.85;color:#A9A296;margin-top:6mm;letter-spacing:.04em}
+  .cover-mid{margin-top:auto;padding-top:5mm;border-top:.25mm solid var(--line)}
+  .cover-mid .k{margin-bottom:2.6mm}
+  .role{display:flex;gap:3mm;font-size:2.35mm;line-height:1.5;color:#BFB8AC;padding:1.5mm 0;
+        border-bottom:.2mm solid var(--line2)}
+  .role span{color:var(--dim);letter-spacing:.08em;width:11mm;flex:none}
+  .cover-foot{position:absolute;left:15mm;bottom:9mm;font-size:2.25mm;line-height:1.95;color:#7C766C;
+        letter-spacing:.04em}
+  .cover-foot b{color:#CFC8BC;font-weight:500}
+  /* generic layout */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+  .cols{display:grid;gap:8mm}
+  .shot{position:relative;overflow:hidden;border:.25mm solid rgba(237,232,223,.13);
+        border-radius:.7mm;background:#100F0E}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .cap{display:flex;gap:2.6mm;margin-top:1.8mm;font-size:2.3mm;line-height:1.55;color:#8F877B}
+  .cap b{color:var(--ink);font-weight:500;flex:none}
+  .cap i{font-style:normal;color:var(--gold);flex:none;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  /* page 2 */
+  .p2{display:grid;grid-template-columns:1.32fr .95fr;gap:10mm;flex:1}
+  .sec{display:grid;grid-template-columns:6mm 1fr;gap:2.5mm;padding:3.4mm 0;border-top:.2mm solid var(--line2)}
+  .sec:first-child{border-top:none;padding-top:0}
+  .sec .n{font-size:2.2mm;color:var(--gold);letter-spacing:.1em;padding-top:.6mm}
+  .sec h3{font-size:2.95mm;font-weight:500;margin-bottom:1.4mm;letter-spacing:.03em}
+  .sec p{font-size:2.6mm;line-height:1.8}
+  .lit{border-top:.25mm solid var(--line);padding:3mm 0;display:flex;flex-direction:column;gap:1.2mm}
+  .lit .src{font-size:1.95mm;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+  .lit .say{font-family:"EB Garamond","Noto Serif CJK SC",serif;font-size:2.95mm;line-height:1.5;color:#E2DCD0}
+  .lit .use{font-size:2.3mm;line-height:1.65;color:#918A7E}
+  .lit .use b{color:var(--gold);font-weight:500;letter-spacing:.08em;font-size:2mm}
+  .stat{display:flex;gap:7mm;margin-top:4mm;padding-top:3.2mm;border-top:.25mm solid var(--line)}
+  .stat div b{display:block;font-family:"EB Garamond",serif;font-size:6.2mm;font-weight:500;
+        letter-spacing:.01em;color:#EFE9DD;line-height:1;font-variant-numeric:tabular-nums}
+  .stat div span{display:block;margin-top:1.2mm;font-size:1.95mm;letter-spacing:.14em;color:var(--dim)}
+  .rq{margin-top:4mm;padding:3.4mm 4mm;border-left:.7mm solid var(--gold);
+      font-family:"EB Garamond","Noto Serif CJK SC",serif;font-size:3.1mm;line-height:1.65;color:#E6DFD1}
+  .rq b{display:block;font-family:"Inter","Noto Sans CJK SC";font-size:1.95mm;letter-spacing:.2em;
+      color:var(--gold);font-weight:500;margin-bottom:1.6mm;text-transform:uppercase}
+  /* page 3 */
+  .dgm{width:100%;display:block}
+  .dgm-cap{display:flex;gap:3mm;margin:1.6mm 0 5mm;font-size:2.3mm;line-height:1.7;color:#8F877B}
+  .dgm-cap b{color:var(--ink);font-weight:500;flex:none;letter-spacing:.06em}
+  .princ{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:3mm;padding-top:3.4mm;
+      border-top:.25mm solid var(--line)}
+  .princ h4{font-size:2.7mm;font-weight:500;margin-bottom:1.2mm}
+  .princ h4 i{font-style:normal;color:var(--gold);font-size:2mm;letter-spacing:.1em;margin-right:1.6mm}
+  .princ p{font-size:2.3mm;line-height:1.7;color:#8F877B}
+  /* page 7 */
+  .ds{display:grid;grid-template-columns:1.05fr .95fr;gap:10mm;flex:1}
+  .chip{height:7mm;border-radius:.6mm;border:.2mm solid var(--line)}
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:1.8mm 0 4mm}
+  .swatches div span{display:block;font-size:1.9mm;color:var(--dim);letter-spacing:.08em;margin-top:1mm;
+      font-variant-numeric:tabular-nums}
+  .typerow{display:flex;align-items:baseline;gap:4mm;padding:2.2mm 0;border-bottom:.2mm solid var(--line2)}
+  .typerow .lab{font-size:1.9mm;color:var(--dim);letter-spacing:.14em;width:16mm;flex:none}
+  .typerow .spec{font-size:2.2mm;color:#8F877B;margin-left:auto;font-variant-numeric:tabular-nums}
+  .spec-list{display:flex;flex-direction:column;gap:2.2mm;margin-top:2mm}
+  .spec-list div{display:grid;grid-template-columns:20mm 1fr;gap:3mm;font-size:2.35mm;line-height:1.6;color:#A69E92}
+  .spec-list b{color:var(--ink);font-weight:500}
+  /* page 8 */
+  .props{display:grid;grid-template-columns:1fr 1fr;gap:6mm 8mm}
+  .prop{padding-top:2.6mm;border-top:.25mm solid var(--line)}
+  .prop .no{font-family:"EB Garamond",serif;font-size:3mm;color:var(--gold);letter-spacing:.1em}
+  .prop h4{font-size:2.75mm;font-weight:500;margin:1mm 0 1.4mm;line-height:1.4}
+  .prop p{font-size:2.3mm;line-height:1.7;color:#8F877B}
+  .limits{margin-top:4mm;padding-top:3mm;border-top:.25mm solid var(--line)}
+  .limits li{list-style:none;font-size:2.3mm;line-height:1.7;color:#8F877B;padding-left:4mm;position:relative;
+      margin-bottom:1.4mm}
+  .limits li:before{content:"—";position:absolute;left:0;color:var(--gold)}
+  .refs{columns:2;column-gap:8mm;margin-top:3mm}
+  .refs p{font-size:1.95mm;line-height:1.6;color:#6F6A60;margin-bottom:1.4mm;break-inside:avoid}
+  .closing{font-family:"EB Garamond","Noto Serif CJK SC",serif;font-size:3.6mm;line-height:1.6;
+      color:#E8E1D2;margin-top:4mm;padding-top:3.4mm;border-top:.25mm solid var(--line)}
+  .closing span{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="cover-shot"><img src="assets/shots/home.jpg" alt=""></div>
+  <div class="cover-left">
+    <div class="eyebrow"><i></i>SELECTED WORK · 2026</div>
+    <div class="logo">Dear Socrates<span>苏格拉底请回答</span></div>
+    <div class="tagline">把两千五百年的思想，<br>做成一个会反问你的人。</div>
+    <div class="cover-mid">
+      <div class="k">项目档案 / INDEX</div>
+      <div class="role"><span>类型</span>AI 对话产品 · 网页应用</div>
+      <div class="role"><span>规模</span>251 位人物 · 7 座辩论厅 · 28 场公开辩论</div>
+      <div class="role"><span>角色</span>产品设计 · 交互设计 · 前端与 Worker 实现</div>
+      <div class="role"><span>在线</span>dear-socrates.pages.dev</div>
+    </div>
+  </div>
+  <div class="cover-foot">
+    <b>张一文</b>　清华大学美术学院 · 艺术与科技<br>
+    导师 付志勇　|　2026
+  </div>
+  <div class="foot"><span>DEAR SOCRATES</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>研究背景</h2><div class="en">Why a question, not an answer</div></div>
+      <div class="no">02</div>
+    </div>
+    <div class="p2">
+      <div>
+        <div class="lead">一个人带着困惑来，通常不缺答案，<em>缺一个会继续追问的人</em>。<br>
+        两千四百年前，苏格拉底在雅典街头做的正是这件事：先承认自己不知道，再把你以为想清楚的地方，
+        一个问题一个问题问松。</div>
+
+        <div class="sec" style="margin-top:6mm">
+          <div class="n">01</div>
+          <div>
+            <h3>问题 —— 对话式 AI 把「回答」当成了终点</h3>
+            <p>今天的产品都在抢答题速度。研究里有一个反复出现的现象：系统越像专家，人越容易关掉自己的判断。
+            安慰来得很快，困惑却没有被真正想清楚。而一个总是顺着你说话的名人，比一个中立的机器人更容易被相信 ——
+            这正是「先贤光环」带来的过度依赖风险。</p>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="n">02</div>
+          <div>
+            <h3>方法 —— 把反诘做成可以点的界面</h3>
+            <p>elenchus（反诘法）不是一种文风，而是一种交互结构：接住你的前提，重述它，找一个反例，
+            再把判断还给你。项目把它拆成四个动作，落在每一次回答、每一张人物卡、每一场辩论的流程里，
+            而不是写在一句「我们要启发你」的 slogan 上。</p>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="n">03</div>
+          <div>
+            <h3>立场 —— 不提供安慰，提供可以反驳的对话</h3>
+            <p>251 位人物不是 251 套皮肤，而是 251 套彼此冲突的价值系统。苏格拉底会让你不安，
+            第欧根尼会嘲笑你，香奈儿只关心你够不够自由。产品不替你选，只让你听见不止一种活法，
+            并且允许你反驳他们。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="lit">
+          <div class="src">Shanahan et al. · Nature, 2023</div>
+          <div class="say">「与大模型对话，本质是角色扮演。」</div>
+          <div class="use"><b>我用它做什么</b>　人设不是装饰，而是模型行为的一部分。所以每个人物都要写明边界：
+          能说什么、不能说什么、什么时候该承认不知道。</div>
+        </div>
+        <div class="lit">
+          <div class="src">Buçinca et al. · CSCW, 2021</div>
+          <div class="say">「先让人自己判断，再看 AI 建议，能显著降低过度依赖。」</div>
+          <div class="use"><b>我用它做什么</b>　首页只留一个输入框。问题必须由你先写出来，答案才出现。</div>
+        </div>
+        <div class="lit">
+          <div class="src">Du et al. · ICML, 2024</div>
+          <div class="say">「多智能体辩论能提升事实性与推理。」</div>
+          <div class="use"><b>我用它做什么</b>　群贤论道不是热闹，是把分歧当作方法：各自独立作答，
+          再由主持人整理共识与张力。</div>
+        </div>
+        <div class="lit">
+          <div class="src">Nass &amp; Moon · 2000</div>
+          <div class="say">「人会不自觉地用社会规则对待计算机。」</div>
+          <div class="use"><b>我用它做什么</b>　既然人会把 AI 当人，那就必须为「像人」承担后果：
+          语气、停顿、拒绝回答的方式，都是设计对象。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div><b>251</b><span>位人物 / FIGURES</span></div>
+      <div><b>18</b><span>个领域 / FIELDS</span></div>
+      <div><b>5</b><span>类意图 / INTENTS</span></div>
+      <div><b>7</b><span>座辩论厅 / HALLS</span></div>
+      <div><b>28</b><span>场公开辩论 / DEBATES</span></div>
+      <div><b>1</b><span>个网页应用 + 1 个 API</span></div>
+    </div>
+
+    <div class="rq"><b>Research question</b>
+      当 AI 用历史人物的口吻说话时，人会更容易相信它，还是更容易反驳它？
+    </div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · RESEARCH BACKGROUND</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head" style="margin-bottom:5mm">
+      <div class="bar"></div>
+      <div><h2>网页架构</h2><div class="en">Information &amp; system architecture</div></div>
+      <div class="no">03</div>
+    </div>
+    
+<svg class="dgm" viewBox="0 0 1000 306" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9A9388"/>
+    </marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C9A227"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, Noto Sans CJK SC" >
+    <!-- lane labels -->
+    <text x="30" y="16" font-size="10.5" letter-spacing="2.4" fill="#6A645B">① 私人路径 · PRIVATE</text>
+    <text x="30" y="110" font-size="10.5" letter-spacing="2.4" fill="#6A645B">② 浏览发现 · BROWSE</text>
+    <text x="30" y="204" font-size="10.5" letter-spacing="2.4" fill="#6A645B">③ 公共广场 · AGORA</text>
+
+    <!-- lane 1 -->
+    <g>
+      <rect x="30" y="26" width="150" height="50" rx="3" fill="#14120F" stroke="#C9A227" stroke-opacity=".75"/>
+      <text x="44" y="47" font-size="13" fill="#EDE8DF">Home · 提问</text>
+      <text x="44" y="64" font-size="10.5" fill="#9A9388">一句话，先写你自己的问题</text>
+      <line x1="180" y1="51" x2="204" y2="51" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="208" y="26" width="146" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="222" y="47" font-size="13" fill="#EDE8DF">Recommend 荐师</text>
+      <text x="222" y="64" font-size="10.5" fill="#9A9388">5 类意图 · 领域加权</text>
+      <line x1="354" y1="51" x2="374" y2="51" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="378" y="26" width="118" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="392" y="47" font-size="13" fill="#EDE8DF">Deck 牌阵</text>
+      <text x="392" y="64" font-size="10.5" fill="#9A9388">只发四张牌</text>
+      <path d="M496,41 C514,41 512,24 528,24" fill="none" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <path d="M496,61 C514,61 512,80 528,80" fill="none" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="532" y="2" width="152" height="46" rx="3" fill="#14120F" stroke="#C9A227" stroke-opacity=".75"/>
+      <text x="546" y="22" font-size="13" fill="#EDE8DF">1 : 1 对话</text>
+      <text x="546" y="39" font-size="10.5" fill="#9A9388">人格 Prompt + 检索</text>
+      <rect x="532" y="58" width="152" height="46" rx="3" fill="#14120F" stroke="#C9A227" stroke-opacity=".75"/>
+      <text x="546" y="78" font-size="13" fill="#EDE8DF">圆桌 · 4–6 人</text>
+      <text x="546" y="95" font-size="10.5" fill="#9A9388">独立作答 + 主持综合</text>
+    </g>
+
+    <!-- lane 2 -->
+    <g>
+      <rect x="30" y="120" width="150" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="44" y="141" font-size="13" fill="#EDE8DF">Advisors 人物库</text>
+      <text x="44" y="158" font-size="10.5" fill="#9A9388">251 位 · 18 个领域</text>
+      <line x1="180" y1="145" x2="204" y2="145" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="208" y="120" width="192" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="222" y="141" font-size="13" fill="#EDE8DF">人物页</text>
+      <text x="222" y="158" font-size="10.5" fill="#9A9388">生平时间轴 · 名言 · 提问框</text>
+      <path d="M400,138 C462,132 470,40 530,28" fill="none" stroke="#9A9388" stroke-width="1"
+            stroke-dasharray="4 4" marker-end="url(#ar)"/>
+      <text x="412" y="112" font-size="9.5" fill="#6A645B">选中即进入</text>
+    </g>
+
+    <!-- lane 3 -->
+    <g>
+      <rect x="30" y="214" width="110" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="44" y="235" font-size="13" fill="#EDE8DF">Themes</text>
+      <text x="44" y="252" font-size="10.5" fill="#9A9388">按领域进入</text>
+      <line x1="140" y1="239" x2="164" y2="239" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="168" y="214" width="114" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="182" y="235" font-size="13" fill="#EDE8DF">Hall × 7</text>
+      <text x="182" y="252" font-size="10.5" fill="#9A9388">哲学 · 科学 · 商业…</text>
+      <line x1="282" y1="239" x2="306" y2="239" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="310" y="214" width="120" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="324" y="235" font-size="13" fill="#EDE8DF">Debate 辩论</text>
+      <text x="324" y="252" font-size="10.5" fill="#9A9388">正 / 反 / 未决</text>
+      <line x1="430" y1="239" x2="454" y2="239" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="458" y="214" width="106" height="50" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".22"/>
+      <text x="472" y="235" font-size="13" fill="#EDE8DF">Verdict</text>
+      <text x="472" y="252" font-size="10.5" fill="#9A9388">判词 · 可发布</text>
+      <line x1="564" y1="239" x2="588" y2="239" stroke="#9A9388" stroke-width="1" marker-end="url(#ar)"/>
+      <rect x="592" y="214" width="132" height="50" rx="3" fill="#14120F" stroke="#C9A227" stroke-opacity=".75"/>
+      <text x="606" y="235" font-size="13" fill="#EDE8DF">Stories 故事</text>
+      <text x="606" y="252" font-size="10.5" fill="#9A9388">公开档案 · 可追问</text>
+    </g>
+
+    <!-- loop back -->
+    <path d="M724,264 V294 H9 V52 H26" fill="none" stroke="#C9A227" stroke-opacity=".65" stroke-width="1"
+          stroke-dasharray="5 5" marker-end="url(#arg)"/>
+    <text x="330" y="290" font-size="10" fill="#C9A227" letter-spacing="1.2">同一个问题，换一种问法：判词与故事回到首页</text>
+  </g>
+</svg>
+
+    <div class="dgm-cap"><b>① 信息架构</b>
+      三条入口汇成两个动作：私密的一对一，和公开的圆桌与广场。广场产出的判词进入故事，
+      成为下一个人提问的参照 —— 产品因此是一个闭环，而不是五个并列的页面。</div>
+    
+<svg class="dgm" viewBox="0 0 1000 208" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9A9388"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, Noto Sans CJK SC">
+    <rect x="0" y="6" width="268" height="160" rx="3" fill="none" stroke="#EDE8DF" stroke-opacity=".18" stroke-dasharray="4 4"/>
+    <text x="10" y="24" font-size="9.5" letter-spacing="2" fill="#6A645B">CLOUDFLARE PAGES · 静态托管</text>
+    <rect x="14" y="36" width="240" height="118" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".25"/>
+    <text x="26" y="58" font-size="12.5" fill="#EDE8DF">单文件 SPA · index.html</text>
+    <text x="26" y="80" font-size="10.5" fill="#9A9388">agora.js · story-community.js</text>
+    <text x="26" y="100" font-size="10.5" fill="#9A9388">251 人物插画（WebP）· 无构建步骤</text>
+    <text x="26" y="120" font-size="10.5" fill="#9A9388">?view= 路由 · 打印与移动端适配</text>
+
+    <text x="286" y="86" font-size="9.5" fill="#6A645B">fetch /api/* · JSON</text>
+    <line x1="272" y1="100" x2="312" y2="100" stroke="#9A9388" stroke-width="1" marker-end="url(#ar2)"/>
+
+    <rect x="316" y="20" width="286" height="146" rx="3" fill="#14120F" stroke="#C9A227" stroke-opacity=".7"/>
+    <text x="330" y="42" font-size="12.5" fill="#EDE8DF">CLOUDFLARE WORKER · socrates-api</text>
+    <text x="330" y="64" font-size="10.5" fill="#9A9388">/api/people · /api/recommend</text>
+    <text x="330" y="84" font-size="10.5" fill="#9A9388">/api/chat/respond · /api/chat/group/*</text>
+    <text x="330" y="104" font-size="10.5" fill="#9A9388">/api/agora/halls · turn · round</text>
+    <text x="330" y="124" font-size="10.5" fill="#9A9388">/api/agora/verdict · publish</text>
+    <text x="330" y="150" font-size="10" fill="#C9A227">密钥只在服务端 · CORS 白名单</text>
+
+    <text x="614" y="78" font-size="9.5" fill="#6A645B">人格 Prompt + 检索片段</text>
+    <line x1="602" y1="92" x2="642" y2="92" stroke="#9A9388" stroke-width="1" marker-end="url(#ar2)"/>
+
+    <rect x="646" y="20" width="176" height="68" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".25"/>
+    <text x="660" y="44" font-size="12.5" fill="#EDE8DF">DeepSeek</text>
+    <text x="660" y="64" font-size="10.5" fill="#9A9388">deepseek-flash · 流式返回</text>
+
+    <line x1="602" y1="140" x2="642" y2="140" stroke="#9A9388" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#ar2)"/>
+    <text x="612" y="132" font-size="9.5" fill="#6A645B">读写</text>
+    <rect x="646" y="106" width="176" height="60" rx="3" fill="#14120F" stroke="#EDE8DF" stroke-opacity=".25"/>
+    <text x="660" y="128" font-size="12.5" fill="#EDE8DF">KV · AGORA_KV</text>
+    <text x="660" y="148" font-size="10.5" fill="#9A9388">辩论 · 判词 · 已发布故事</text>
+
+    <line x1="0" y1="180" x2="1000" y2="180" stroke="#EDE8DF" stroke-opacity=".1"/>
+    <text x="0" y="199" font-size="9.8" fill="#6A645B">FastAPI + SQLAlchemy + SQLite —— 本地开发版，路由与 Worker 等价；数据源 people_dataset_v1.json（251 人 · 18 个领域）。</text>
+  </g>
+</svg>
+
+    <div class="dgm-cap" style="margin-bottom:0"><b>② 系统架构</b>
+      一个单文件前端，一个 Worker。所有生成都发生在服务端，密钥不进浏览器；辩论、判词与已发布的故事
+      落在 KV 里，可以被直接读成网页。</div>
+    <div class="princ">
+      <div><h4><i>A</i>单一入口</h4><p>首页只有一句话和一个输入框。所有复杂的分支（荐师、牌阵、圆桌）
+        都在用户写下问题之后才出现。</p></div>
+      <div><h4><i>B</i>双通道</h4><p>私密的一对一负责「被理解」，公开的广场负责「被挑战」。
+        两条通道共用同一套人物与人格数据。</p></div>
+      <div><h4><i>C</i>可追溯</h4><p>每一场辩论都能回到具体的人、具体的轮次与判词。
+        生成内容不是黑箱，而是一份可以被反驳的记录。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · ARCHITECTURE</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>界面 Ⅰ · 从一个问题开始</h2><div class="en">From a question to a council</div></div>
+      <div class="no">04</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 98mm;gap:8mm">
+      <div>
+        <div class="shot" style="height:99mm"><img src="assets/shots/home.jpg" alt=""></div>
+        <div class="cap"><i>01</i><b>首页</b>标题不解释产品，先用一句话把人放回自己的处境里：
+          Bring the question that keeps you up at night. 二十五个世纪在听。</div>
+      </div>
+      <div>
+        <div class="shot" style="height:62mm"><img src="assets/shots/deck.jpg" alt=""
+             style="object-position:50% 45%"></div>
+        <div class="cap"><i>02</i><b>牌阵</b>推荐不是列表，是发牌。四张足够形成对照，又不至于让人选择瘫痪。</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:auto;
+                padding-top:4mm;border-top:.25mm solid var(--line)">
+      <div><div class="k" style="margin-bottom:1.6mm">意图分类</div>
+        <p class="sm">问题先被归入职业 / 关系 / 成长 / 创作 / 学习五类，再按领域加权映射到知识领域；
+        虚构人物在严肃职业问题上会被降权。</p></div>
+      <div><div class="k" style="margin-bottom:1.6mm">为什么是四张</div>
+        <p class="sm">多于四张，人会开始比较标签而不是听观点；少于四张，构不成真正的分歧。
+        牌面只给姓名、身份、一句判词。</p></div>
+      <div><div class="k" style="margin-bottom:1.6mm">接着去哪</div>
+        <p class="sm">点开一张牌进入一对一；也可以带着整副牌进圆桌，让四个人在同一张桌子上说话。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · INTERFACE 01</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>界面 Ⅱ · 被追问，以及一张桌子</h2><div class="en">One to one, and the round table</div></div>
+      <div class="no">05</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 103mm;gap:8mm">
+      <div>
+        <div class="shot" style="height:99mm"><img src="assets/shots/chat.jpg" alt=""></div>
+        <div class="cap"><i>03</i><b>人物页</b>左边是他的一生，右边是你的问题。时间轴让人先看见这个人的来处，
+          再决定要不要听他的判断。</div>
+      </div>
+      <div>
+        <div class="shot" style="height:64mm"><img src="assets/shots/roundtable.jpg" alt=""></div>
+        <div class="cap"><i>04</i><b>圆桌</b>四到六个人，各自作答，最后由主持人写下共识、张力与下一步。</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:auto;
+                padding-top:4mm;border-top:.25mm solid var(--line)">
+      <div><div class="k" style="margin-bottom:1.6mm">两种话被分开</div>
+        <p class="sm">引语是他自己的话，回答才是模型的话。版面上用字号与颜色区分：前者是证据，
+        后者是推断。用户不需要读说明书就能看出差别。</p></div>
+      <div><div class="k" style="margin-bottom:1.6mm">主持人不是第五个人</div>
+        <p class="sm">综合层不复述观点，只做三件事：哪里达成一致、哪里仍在拉扯、下一步可以做什么。
+        它没有自己的人设，因此也不被允许站队。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · INTERFACE 02</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>界面 Ⅲ · 广场与公开的困惑</h2><div class="en">The agora, and stories told in public</div></div>
+      <div class="no">06</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 92mm;gap:8mm">
+      <div>
+        <div class="shot" style="height:88mm"><img src="assets/shots/hall.jpg" alt=""></div>
+        <div class="cap"><i>05</i><b>辩论厅</b>七座厅按领域分开。每座厅有一个当下的议题，
+          任何人都可以进入、拉人、发言，最后生成判词。</div>
+      </div>
+      <div>
+        <div class="shot" style="height:60mm"><img src="assets/shots/stories.jpg" alt=""></div>
+        <div class="cap"><i>06</i><b>故事</b>真实的提问与对话被整理成可阅读的档案。不是成功案例，
+          而是别人如何把一件难事想清楚的记录。</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:60mm 60mm 1fr;gap:7mm;margin-top:auto;
+                padding-top:4mm;border-top:.25mm solid var(--line);align-items:start">
+      <div>
+        <div class="shot" style="height:34mm"><img src="assets/shots/advisors.jpg" alt=""></div>
+        <div class="cap" style="margin-top:1.4mm"><i>07</i><b>人物库</b>251 位，可搜索。</div>
+      </div>
+      <div>
+        <div class="shot" style="height:34mm"><img src="assets/shots/themes.jpg" alt=""></div>
+        <div class="cap" style="margin-top:1.4mm"><i>08</i><b>主题</b>按领域进入广场。</div>
+      </div>
+      <div>
+        <div class="k" style="margin-bottom:1.8mm">公共空间的三条规则</div>
+        <p class="sm">① 谁都能进厅，但发言必须对着议题；② 拉人不是拉票，被拉进来的人保留自己的立场；
+        ③ 判词不宣布谁赢了，只记录这一轮走到了哪里。故事页承担最后一步：把私人的困惑变成
+        别人可以引用的公共文本。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · INTERFACE 03</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>设计系统</h2><div class="en">A system that stays quiet</div></div>
+      <div class="no">07</div>
+    </div>
+
+    <div class="ds">
+      <div>
+        <div class="k">色彩 / COLOR</div>
+        <div class="swatches">
+          <div><div class="chip" style="background:#0B0A09"></div><span>#0B0A09 底</span></div>
+          <div><div class="chip" style="background:#EDE8DF"></div><span>#EDE8DF 字</span></div>
+          <div><div class="chip" style="background:#C9A227"></div><span>#C9A227 金</span></div>
+          <div><div class="chip" style="background:#8E867A"></div><span>#8E867A 次级</span></div>
+        </div>
+        <div class="k">字体 / TYPE</div>
+        <div style="margin-top:1.6mm">
+          <div class="typerow"><span class="lab">DISPLAY</span>
+            <span class="serif" style="font-size:6mm;line-height:1">Dear Socrates</span>
+            <span class="spec">EB Garamond · Noto Serif CJK</span></div>
+          <div class="typerow"><span class="lab">UI TEXT</span>
+            <span style="font-size:3mm">Ask the advisors</span>
+            <span class="spec">Inter · Noto Sans CJK</span></div>
+          <div class="typerow"><span class="lab">NUMERAL</span>
+            <span class="num" style="font-size:3mm">251 · 18 · 5 · 7</span>
+            <span class="spec">tabular-nums</span></div>
+        </div>
+        <div class="k" style="margin-top:5mm">规则 / RULES</div>
+        <div class="spec-list">
+          <div><b>栅格</b><span>12 栏，页边 5.5vw；人物卡固定 4:5，牌阵允许 3° 内旋转。</span></div>
+          <div><b>组件</b><span>卡片只有 1px 描边，没有投影；标签是胶囊；输入框只留下划线。</span></div>
+          <div><b>图像</b><span>人物统一为半调（halftone）插画，同尺寸、同光线、同景别，不允许风格混用。</span></div>
+          <div><b>动效</b><span>发牌 600ms、翻面 800ms，cubic-bezier(.2,.7,.2,1)；不用弹跳，不用视差。</span></div>
+          <div><b>无障碍</b><span>正文对比度 ≥ 7:1；所有交互可键盘完成；动效尊重 prefers-reduced-motion。</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="k" style="margin-bottom:2mm">交互模型 / THE ELENCHUS LOOP</div>
+        <div style="width:88mm;margin:0 auto">
+<svg class="dgm" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+  <g font-family="Inter, Noto Sans CJK SC">
+    <circle cx="130" cy="130" r="86" fill="none" stroke="#EDE8DF" stroke-opacity=".18" stroke-dasharray="3 5"/>
+    <g fill="#EDE8DF" font-size="9.5" letter-spacing="1.6" text-anchor="middle">
+      <circle cx="130" cy="44" r="3" fill="#C9A227"/>
+      <text x="130" y="26" fill="#C9A227">01  接住</text>
+      <text x="130" y="14" font-size="8.2" fill="#6A645B">HOLD</text>
+
+      <circle cx="216" cy="130" r="3" fill="#C9A227"/>
+      <text x="216" y="152" fill="#C9A227">02  重述</text>
+      <text x="216" y="164" font-size="8.2" fill="#6A645B">REFRAME</text>
+
+      <circle cx="130" cy="216" r="3" fill="#C9A227"/>
+      <text x="130" y="238" fill="#C9A227">03  反问</text>
+      <text x="130" y="250" font-size="8.2" fill="#6A645B">CHALLENGE</text>
+
+      <circle cx="44" cy="130" r="3" fill="#C9A227"/>
+      <text x="44" y="152" fill="#C9A227">04  归还</text>
+      <text x="44" y="164" font-size="8.2" fill="#6A645B">RETURN</text>
+    </g>
+    <g fill="none" stroke="#EDE8DF" stroke-opacity=".3" stroke-width="1">
+      <path d="M158,58 A86,86 0 0 1 202,102" marker-end="url(#ar)"/>
+      <path d="M202,158 A86,86 0 0 1 158,202" marker-end="url(#ar)"/>
+      <path d="M102,202 A86,86 0 0 1 58,158" marker-end="url(#ar)"/>
+      <path d="M58,102 A86,86 0 0 1 102,58" marker-end="url(#ar)"/>
+    </g>
+    <text x="130" y="126" text-anchor="middle" font-family="EB Garamond, Noto Serif CJK SC" font-size="15" fill="#EDE8DF">elenchus</text>
+    <text x="130" y="144" text-anchor="middle" font-size="8.5" letter-spacing="1.6" fill="#6A645B">一次回答的四步</text>
+  </g>
+</svg>
+</div>
+        <p class="sm" style="margin-top:3mm">每一次回答都被要求走完这四步。接住（不否定你的处境）、
+        重述（用他的话把你的问题说一遍）、反问（给出一个你没想到的角度）、归还（把判断还给你，
+        而不是替你下结论）。<br><br>
+        这也是「不要给建议」这条规则的具体写法：模型可以拒绝替你决定，但不能拒绝回应你。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · DESIGN SYSTEM</span><span>07</span></div>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="bar"></div>
+      <div><h2>学术价值</h2><div class="en">What this artifact can argue</div></div>
+      <div class="no">08</div>
+    </div>
+
+    <p class="lead" style="max-width:200mm">这个作品的价值不只在「能用一个对话产品」，而在于它把几个原本分开的问题
+      放进了同一个系统里：人格权威如何影响信任、人设保真与事实保真如何取舍、多智能体的分歧是真的还是演的。
+      下面是四条可以被实验检验的命题。</p>
+
+    <div class="props" style="margin-top:6mm">
+      <div class="prop"><div class="no">01</div>
+        <h4>「先贤光环」会放大 AI 过度依赖吗</h4>
+        <p>同一个错误答案，由历史人物的口吻说出，是否比中性 AI 更容易被接受？
+        被试内四条件：裸模型 / 中性 AI / 人物人设 / 人物人设 + 先贤反问。测错误采纳率与主动质疑率。</p></div>
+      <div class="prop"><div class="no">02</div>
+        <h4>人设保真 vs 事实保真，用户接受哪种妥协</h4>
+        <p>当人设要求「像他那样说话」而事实要求「他没说过」，四种策略（硬拒绝 / 软转向 /
+        以人物口吻承认不确定 / 脱离人设）里，用户最能接受哪一种。可用真实日志做内容分析。</p></div>
+      <div class="prop"><div class="no">03</div>
+        <h4>群贤论道里的分歧，是真的还是演的</h4>
+        <p>多个先贤智能体对同一问题的立场多样性，会随轮次收敛到中庸共识，还是维持真实分歧？
+        15 个问题 × 6 组人物 × 5 轮，用立场距离曲线检验，再测用户「获得新视角」的评分。</p></div>
+      <div class="prop"><div class="no">04</div>
+        <h4>谁有权让孔子说话</h4>
+        <p>把历史文化人物做成可对话对象，伦理边界在哪里。西方已有 deadbots / griefbots 讨论，
+        但「逝去的文明偶像」是另一套问题：涉及文化归属、集体记忆与教育责任。</p></div>
+    </div>
+
+    <div class="limits">
+      <ul>
+        <li>还没有对照组的用户研究。以上是设计假设与可执行的研究计划，不是结论。</li>
+        <li>251 位人物的人格靠人工整理（公开资料 + 作品），仍是策展，不是完整的学术传记。</li>
+        <li>让逝者说话本身有伦理风险。产品用「仅供娱乐」的免责与反幻觉护栏降低风险，但没有解决它。</li>
+      </ul>
+    </div>
+
+    <div class="refs">
+      <p>Shanahan, M. et al. Role play with large language models. <i>Nature</i> 623, 493–498 (2023).</p>
+      <p>Buçinca, Z., Malaya, M. B., Gajos, K. Z. To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI. <i>CSCW</i> (2021).</p>
+      <p>Du, Y. et al. Improving Factuality and Reasoning in Language Models through Multiagent Debate. <i>ICML</i> (2024).</p>
+      <p>Nass, C., Moon, Y. Machines and Mindlessness: Social Responses to Computers. <i>Journal of Social Issues</i> 56(1) (2000).</p>
+      <p>Weisz, J. D. et al. Design Principles for Generative AI Applications. <i>CHI</i> (2024).</p>
+      <p>Hollanek, T., Nowaczyk-Basińska, K. Griefbots, Deadbots, Postmortem Avatars. <i>Philosophy &amp; Technology</i> (2024).</p>
+    </div>
+
+    <div class="closing">作品做到这里，问题才刚开始：<span>我们到底想让 AI 替我们回答，还是替我们追问。</span></div>
+  </div>
+  <div class="foot"><span>DEAR SOCRATES · ACADEMIC VALUE</span><span>08</span></div>
+</section>
+
+</body>
+</html>
